@@ -1,55 +1,39 @@
-<div align="center">
+<p align="center">
+  <img src="./assets/banner.svg" alt="UxPlay for Windows — AirPlay 2 Receiver" width="100%" />
+</p>
 
-# UxPlay for Windows — AirPlay Receiver
-
-**A free, open-source replacement for LonelyScreen**
-**بديل مجاني ومفتوح المصدر لـ LonelyScreen**
-
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows)](https://www.microsoft.com/windows/)
-[![AirPlay 2](https://img.shields.io/badge/AirPlay-2-supported-000000?logo=apple)](https://www.apple.com/airplay/)
-
-</div>
+<p align="center">
+  <a href="https://github.com/idleLovely/uxplay-windows-airplay/releases/latest"><img src="https://img.shields.io/badge/Download-Latest_Release-E11D48?style=for-the-badge&logo=windows&logoColor=FFFFFF&labelColor=09090D" alt="Download Latest Release" /></a>
+  <a href="./README_EN.md"><img src="https://img.shields.io/badge/Docs-English-14141D?style=for-the-badge&labelColor=09090D" alt="English Documentation" /></a>
+  <a href="./README_AR.md"><img src="https://img.shields.io/badge/Docs-Arabic-14141D?style=for-the-badge&labelColor=09090D" alt="Arabic Documentation" /></a>
+  <a href="./LICENSE.rtf"><img src="https://img.shields.io/badge/License-GPL--3.0-14141D?style=for-the-badge&labelColor=09090D" alt="License GPL-3.0" /></a>
+</p>
 
 ---
 
-## Languages | اللغات
+### What it does | بسطر واحد
 
-<div align="center">
+**EN:** Free, open-source AirPlay 2 receiver for Windows 10/11 — mirror any iPhone, iPad, or Mac screen + audio over Wi-Fi with no ads, no account, and no subscription (a clean replacement for LonelyScreen).
 
-| English | العربية |
-|:-------:|:-------:|
-| **[Readme_EN.md](README_EN.md)** | **[Readme_AR.md](README_AR.md)** |
-
-</div>
+**AR:** بديل مجاني ومفتوح المصدر لـ LonelyScreen — اعكس شاشة أي جهاز من أبل (آيفون، آيباد، ماك) على ويندوز 10/11 عبر الواي فاي مع الصوت، بدون إعلانات أو اشتراكات.
 
 ---
 
-## What it does in one line | بشيء واحد بسطر
+### Quick Start | البدء السريع
 
-Mirror any Apple device screen to Windows over Wi-Fi, with audio.
-اعكس شاشة أي جهاز من أبل على ويندوز عبر الواي فاي، مع الصوت.
+1. **[Download the latest release ZIP](https://github.com/idleLovely/uxplay-windows-airplay/releases/latest)** — حمّل آخر إصدار مضغوط.
+2. Unzip and run `uxplay-windows.exe` — فك الضغط وشغّل `uxplay-windows.exe`.
+3. Open **Screen Mirroring** on your Apple device and select your PC — افتح **انعكاس الشاشة** من جهازك واختر جهازك.
 
----
-
-## Download | التحميل
-
-<div align="center">
-
-**[Download the latest release](https://github.com/idleLovely/uxplay-windows-airplay/releases/latest)**
-
-Unzip, double-click `uxplay-windows.exe`, done.
-فك الضغط، دبل كليك، وخلصت.
-
-</div>
+Full setup & troubleshooting guides: **[English (`README_EN.md`)](./README_EN.md)** · **[العربية (`README_AR.md`)](./README_AR.md)**
 
 ---
 
-## Credits | المصدر
+### Credits & License | المصدر والترخيص
 
 | Project | Role |
-|---|---|
+| :--- | :--- |
 | [FDH2/UxPlay](https://github.com/FDH2/UxPlay) | The AirPlay 2 engine, maintained since 2021 |
 | [leapbtw/uxplay-windows](https://github.com/leapbtw/uxplay-windows) | Windows packaging and tray icon |
 
-License: **GPL-3.0-or-later**
+Licensed under **GPL-3.0-or-later**.
