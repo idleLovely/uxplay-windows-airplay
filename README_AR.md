@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/idleLovely/uxplay-windows-airplay/releases/latest"><img src="https://img.shields.io/badge/Download-Latest_Release-E11D48?style=for-the-badge&labelColor=09090D" alt="تحميل آخر إصدار" /></a>
-  <a href="./README.md"><img src="https://img.shields.io/badge/Overview-Main-14141D?style=for-the-badge&labelColor=09090D" alt="الصفحة الرئيسية" /></a>
-  <a href="./README_EN.md"><img src="https://img.shields.io/badge/Docs-English-14141D?style=for-the-badge&labelColor=09090D" alt="English Documentation" /></a>
-  <a href="./LICENSE.rtf"><img src="https://img.shields.io/badge/License-GPL--3.0-14141D?style=for-the-badge&labelColor=09090D" alt="رخصة GPL-3.0" /></a>
+  <a href="https://github.com/idleLovely/uxplay-windows-airplay/releases/latest"><strong>تحميل آخر إصدار</strong></a> &nbsp;·&nbsp;
+  <a href="./README.md">الرئيسية</a> &nbsp;·&nbsp;
+  <a href="./README_EN.md">English</a> &nbsp;·&nbsp;
+  <a href="./LICENSE.rtf">GPL-3.0</a>
 </p>
 
 ---
