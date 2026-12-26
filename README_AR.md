@@ -1,127 +1,147 @@
-# UxPlay for Windows
+<p align="center">
+  <img src="./assets/banner.svg" alt="UxPlay for Windows — مستقبل AirPlay 2 لويندوز" width="100%" />
+</p>
 
-<div align="center">
-
-**بديل مجاني ومفتوح المصدر لـ LonelyScreen**
-
-Mirrors your iPhone screen to Windows — بدون أسلاك، بدون محوّلات، بدون اشتراك.
-
-</div>
+<p align="center">
+  <a href="https://github.com/idleLovely/uxplay-windows-airplay/releases/latest"><img src="https://img.shields.io/badge/Download-Latest_Release-E11D48?style=for-the-badge&labelColor=09090D" alt="تحميل آخر إصدار" /></a>
+  <a href="./README.md"><img src="https://img.shields.io/badge/Overview-Main-14141D?style=for-the-badge&labelColor=09090D" alt="الصفحة الرئيسية" /></a>
+  <a href="./README_EN.md"><img src="https://img.shields.io/badge/Docs-English-14141D?style=for-the-badge&labelColor=09090D" alt="English Documentation" /></a>
+  <a href="./LICENSE.rtf"><img src="https://img.shields.io/badge/License-GPL--3.0-14141D?style=for-the-badge&labelColor=09090D" alt="رخصة GPL-3.0" /></a>
+</p>
 
 ---
 
-## العربية
+<div dir="rtl">
 
-### وش هذا؟
+## وش هذا البرنامج؟
 
-[UxPlay](https://github.com/FDH2/UxPlay) هو مستقبل **AirPlay 2** مفتوح المصدر برخصة GPL-3.0، جهّزه للويندوز فريق [leapbtw/uxplay-windows](https://github.com/leapbtw/uxplay-windows). يحوّل جهازك إلى Apple TV.
+[UxPlay](https://github.com/FDH2/UxPlay) هو مستقبل **AirPlay 2** مفتوح المصدر برخصة GPL-3.0، جهّزه للويندوز فريق [leapbtw/uxplay-windows](https://github.com/leapbtw/uxplay-windows). يحوّل جهازك إلى مستقبل Apple TV — بديل مجاني تماماً لـ LonelyScreen.
 
-**يقدر يسوي:**
-- يعكس شاشة الآيفون أو الآيباد أو الماك لحظة بلحظة
-- يبث الصوت، بما فيه Apple Music، بصيغة ALAC بدون ضغط
-- يبث فيديو من يوتيوب عبر HLS
-- يعرض الصور
+- يعكس شاشة الآيفون، الآيباد، أو الماك على ويندوز لحظة بلحظة عبر الواي فاي.
+- يبث الصوت بما فيه Apple Music بصيغة ALAC بدون ضغط.
+- يبث الفيديو من يوتيوب عبر HLS ويعرض الصور.
+- **بدون** إعلانات، بدون حساب، بدون اشتراك، وبدون تتبّع.
 
-**وما فيه:** إعلانات، حساب، اشتراك، تتبع، ولا حدود.
+---
 
-### المتطلبات
+## المتطلبات
 
 | المتطلب | التفاصيل |
-|---|---|
-| ويندوز | Windows 10 (1809+) أو Windows 11, x64 |
+| :--- | :--- |
+| **نظام التشغيل** | Windows 10 (1809+) أو Windows 11 (`x64`) |
 | **Bonjour** | **مطلوب** — يجي مع [iTunes](https://www.apple.com/itunes/) أو نزّل [Bonjour for Windows](https://bonjour.apple.com/download/) لحاله |
-| الشبكة | آيفونك والـ PC على **نفس** الواي فاي |
+| **الشبكة** | جهاز أبل والكمبيوتر على **نفس شبكة الواي فاي** |
 
-### تشغيل سريع
+---
 
-1. فك الضغط عن المجلد في أي مكان، مثل `C:\UxPlay`
-2. دبل كليك على **`uxplay-windows.exe`**
-3. بتظهر أيقونة في شريط النظام، أسفل يمين الشاشة
-4. على آيفونك: **Control Center** ثم **Screen Mirroring**
-5. اضغط على اسم جهازك
+## التشغيل السريع
 
-> **أول مرة بس:** ويندوز بيسألك عن الجدار الناري. اضغط **Allow access** لكل من Private و Public.
+1. **[حمّل آخر إصدار مضغوط (ZIP)](https://github.com/idleLovely/uxplay-windows-airplay/releases/latest)** وفك الضغط في أي مجلد (مثلاً `C:\UxPlay`).
+2. شغّل **`uxplay-windows.exe`** بدبل كليك — بتظهر أيقونة في شريط المهام أسفل اليمين.
+3. من جهازك (آيفون / آيباد / ماك): افتح **مركز التحكم ← انعكاس الشاشة (Screen Mirroring)** واختر اسم جهازك.
 
-### خيارات سطر الأوامر
+> [!IMPORTANT]
+> **أول مرة فقط:** إذا طلع لك تنبيه جدار الحماية (Windows Firewall)، اضغط **Allow access** لشبكات **Private** و **Public**.
 
-```bash
-uxplay-windows.exe -n MyPC -nh
+---
+
+## خيارات سطر الأوامر
+
+</div>
+
+```powershell
+.\uxplay-windows.exe -n MyPC -nh
 ```
+
+<div dir="rtl">
 
 | الخيار | الوظيفة |
-|---|---|
-| `-n NAME` | الاسم اللي يظهر على آيفونك |
-| `-nh` | ما يضيف `@hostname` للاسم |
-| `-fs` | شاشة كاملة |
-| `-h265` | يفعّل HEVC و 4K |
-| `-pin` | يطلب رمز PIN من أربعة أرقام |
-| `-s wxh[@r]` | يحدد دقة معيّنة، افتراضي `1920x1080@60` |
-| `-al x` | تأخير الصوت بالثواني، افتراضي `0.25` |
+| :--- | :--- |
+| `-n NAME` | الاسم اللي يظهر في قائمة AirPlay على جهازك |
+| `-nh` | إخفاء لاحقة `@hostname` من الاسم |
+| `-fs` | تشغيل بوضع الشاشة الكاملة (`D3D11 / D3D12`) |
+| `-h265` | تفعيل بث HEVC ودقة 4K |
+| `-pin` | طلب رمز PIN من 4 أرقام قبل الاتصال |
+| `-s wxh[@r]` | تحديد الدقة ومعدل الإطارات (الافتراضي `1920x1080@60`) |
+| `-al x` | تعديل تأخير الصوت بالثواني (الافتراضي `0.25`) |
 
-الإعدادات الدائمة في ملف واحد، خيار واحد في كل سطر:
+> [!TIP]
+> لحفظ الإعدادات بشكل دائم (خيار واحد في كل سطر)، أضفها في الملف:
+> `%APPDATA%\leapbtw\uxplay-windows\arguments.txt`
 
-```
-%APPDATA%\leapbtw\uxplay-windows\arguments.txt
-```
+---
 
-### حل المشاكل
+## حل المشاكل
 
-**ما يطلع في قائمة AirPlay؟**
+<details>
+<summary><strong>جهازك ما يطلع في قائمة AirPlay؟ (4 حلول سريعة)</strong></summary>
 
-**1 - خدمة Bonjour متوقفة**، وهي السبب الأكثر شيوعا:
+#### 1. تأكد إن خدمة Bonjour شغالة (السبب الأشهر)
+
+</div>
 
 ```powershell
 Get-Service 'Bonjour Service'
 ```
 
-لو النتيجة `Stopped`، افتح PowerShell **كمشرف** ثم:
+<div dir="rtl">
+
+لو الحالة `Stopped`، افتح PowerShell **كمسؤول (Administrator)** ونفّذ:
+
+</div>
 
 ```powershell
 Start-Service 'Bonjour Service'
 ```
 
-**2 - الجدار الناري يحجب الاتصال:**
+<div dir="rtl">
 
-افتح **Windows Defender Firewall** ثم *Allow an app to communicate*، وتأكد `uxplay-windows.exe` مفعّل لكل من **Private** و **Public**.
+#### 2. جدار الحماية (Windows Defender Firewall)
+افتح **Windows Defender Firewall ← Allow an app to communicate** وتأكد إن `uxplay-windows.exe` مفعّل لكل من **Private** و **Public**.
 
-**3 - نوع الشبكة:**
+#### 3. تحويل الشبكة إلى Private
 
-شبكتك النشطة لازم تكون **Private** مو Public:
+</div>
 
 ```powershell
 Set-NetConnectionProfile -InterfaceAlias "Wi-Fi" -NetworkCategory Private
 ```
 
-**4 - إعادة تشغيل نظيفة:**
+<div dir="rtl">
+
+#### 4. إعادة تشغيل نظيفة
+
+</div>
 
 ```powershell
 taskkill /F /IM uxplay-windows.exe
-uxplay-windows.exe
+.\uxplay-windows.exe
 ```
 
-### حدود معروفة
+<div dir="rtl">
 
-- **محتوى DRM ما يشتغل** — Netflix و YouTube Premium و Apple TV+ يستخدمون FairPlay Streaming، وهذا خارج نطاق المشروع.
-- **شاشة كاملة** تحتاج `-fs` وتعمل مع D3D11 و D3D12.
-- **الجودة الافتراضية** 1920x1080@60. للـ 4K استخدم `-h265`.
+</details>
 
 ---
 
-## التحميل
+## حدود معروفة
 
-**[نزّل آخر نسخة ZIP](https://github.com/idleLovely/uxplay-windows-airplay/releases/latest)**
-
-فك الضغط، دبل كليك على `uxplay-windows.exe`، وخلصت.
-
----
-
-## [| English README](README_EN.md)**
+- **محتوى DRM ما يشتغل** — مثل Netflix و Apple TV+ و YouTube Premium المحمي بـ FairPlay.
+- **الشاشة الكاملة** تحتاج خيار `-fs`.
+- **الدقة الافتراضية** `1920x1080@60`، ولدقة 4K استخدم `-h265`.
 
 ---
 
-## الرخصة
+## المصدر والترخيص
 
-هذا البرنامج حر ومفتوح المصدر، تحت رخصة **GNU General Public License v3.0**.
+| المشروع | الدور |
+| :--- | :--- |
+| [FDH2/UxPlay](https://github.com/FDH2/UxPlay) | محرك AirPlay 2 الأساسي |
+| [leapbtw/uxplay-windows](https://github.com/leapbtw/uxplay-windows) | حزمة ويندوز وأيقونة شريط المهام |
+
+مرخّص تحت رخصة **GNU General Public License v3.0 (`GPL-3.0-or-later`)**.
+
+</div>
 
 <!--
 SPDX-License-Identifier: GPL-3.0-or-later
