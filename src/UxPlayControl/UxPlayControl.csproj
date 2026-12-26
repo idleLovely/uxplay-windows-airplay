@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>UxPlayControl</AssemblyName>
+    <RootNamespace>UxPlayControl</RootNamespace>
+    <Version>2.1.0</Version>
+    <FileVersion>2.1.0.0</FileVersion>
+    <AssemblyVersion>2.1.0.0</AssemblyVersion>
+    <Product>UxPlay Control</Product>
+    <Authors>idleLovely</Authors>
+    <Description>Minimal companion app for UxPlay AirPlay 2 Receiver on Windows 10/11.</Description>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UxPlayControl.Core\UxPlayControl.Core.csproj" />
+  </ItemGroup>
+
+</Project>

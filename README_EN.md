@@ -35,9 +35,10 @@
 
 ## Quick Start
 
-1. **[Download the latest release ZIP](https://github.com/idleLovely/uxplay-windows-airplay/releases/latest)** and extract it anywhere (e.g. `C:\UxPlay`).
-2. Double-click **`uxplay-windows.exe`** — a tray icon appears in the bottom-right taskbar corner.
-3. On your iPhone / iPad / Mac, open **Control Center → Screen Mirroring** and select your PC.
+1. **[Download `UxPlay-2.0.0.1736.zip`](https://github.com/idleLovely/uxplay-windows-airplay/releases/tag/v2.0.0.1736)** and extract it anywhere (e.g. `C:\UxPlay`).
+2. *(Optional)* Download **`UxPlayControl`** from the [latest release](https://github.com/idleLovely/uxplay-windows-airplay/releases/latest) into the same folder for 1-click Bonjour/Firewall/Network auto-fix and a visual `arguments.txt` editor.
+3. Double-click **`uxplay-windows.exe`** (or click **Start** in `UxPlayControl`) — a tray icon appears in the bottom-right taskbar corner.
+4. On your iPhone / iPad / Mac, open **Control Center → Screen Mirroring** and select your PC.
 
 > [!IMPORTANT]
 > **First run only:** When Windows Defender Firewall prompts you, click **Allow access** for both **Private** and **Public** networks.

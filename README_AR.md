@@ -36,9 +36,10 @@
 
 ## التشغيل السريع
 
-1. **[حمّل آخر إصدار مضغوط (ZIP)](https://github.com/idleLovely/uxplay-windows-airplay/releases/latest)** وفك الضغط في أي مجلد (مثلاً `C:\UxPlay`).
-2. شغّل **`uxplay-windows.exe`** بدبل كليك — بتظهر أيقونة في شريط المهام أسفل اليمين.
-3. من جهازك (آيفون / آيباد / ماك): افتح **مركز التحكم ← انعكاس الشاشة (Screen Mirroring)** واختر اسم جهازك.
+1. **[حمّل `UxPlay-2.0.0.1736.zip`](https://github.com/idleLovely/uxplay-windows-airplay/releases/tag/v2.0.0.1736)** وفك الضغط في أي مجلد (مثلاً `C:\UxPlay`).
+2. *(اختياري)* حمّل أداة **`UxPlayControl`** من [آخر إصدار](https://github.com/idleLovely/uxplay-windows-airplay/releases/latest) في نفس المجلد لإصلاح Bonjour والجدار الناري والشبكة بضغطة زر وتعديل الإعدادات بواجهة بسيطة.
+3. شغّل **`uxplay-windows.exe`** بدبل كليك (أو من داخل `UxPlayControl`) — بتظهر أيقونة في شريط المهام أسفل اليمين.
+4. من جهازك (آيفون / آيباد / ماك): افتح **مركز التحكم ← انعكاس الشاشة (Screen Mirroring)** واختر اسم جهازك.
 
 > [!IMPORTANT]
 > **أول مرة فقط:** إذا طلع لك تنبيه جدار الحماية (Windows Firewall)، اضغط **Allow access** لشبكات **Private** و **Public**.

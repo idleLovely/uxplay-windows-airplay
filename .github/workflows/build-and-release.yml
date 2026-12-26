@@ -1,0 +1,78 @@
+name: Build & Release UxPlay Control
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore UxPlayControl.sln
+
+      - name: Build solution
+        run: dotnet build UxPlayControl.sln -c Release --no-restore
+
+      - name: Run unit tests
+        run: dotnet test UxPlayControl.sln -c Release --no-build --verbosity normal
+
+      - name: Publish single-file UxPlayControl.exe
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          dotnet publish src/UxPlayControl/UxPlayControl.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:DebugType=None `
+            -p:DebugSymbols=false `
+            -o publish
+
+          $outDir = "release-assets"
+          New-Item -ItemType Directory -Path $outDir -Force | Out-Null
+          $exeName = "UxPlayControl-$tag-win-x64.exe"
+          Copy-Item "publish/UxPlayControl.exe" "$outDir/$exeName"
+
+          $hash = (Get-FileHash "$outDir/$exeName" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $exeName" | Set-Content -Path "$outDir/SHA256SUMS.txt" -NoNewline -Encoding utf8
+          Write-Output "Built $exeName ($hash)"
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            ## UxPlay Control — Companion App for Windows 10/11
+
+            Minimal dark companion utility for `uxplay-windows.exe`:
+            - **System Health & 1-Click Auto-Fix**: Checks Bonjour Service, Windows Defender Firewall, and Network Profile (Private vs Public).
+            - **Visual `arguments.txt` Editor**: Configure AirPlay receiver name (`-n`), `-nh`, 4K HEVC (`-h265`), fullscreen (`-fs`), PIN (`-pin`), resolution (`-s`), and audio latency (`-al`) with live preview.
+            - **Quick Process Control**: Start, stop, or restart `uxplay-windows.exe` from one window.
+
+            ### Usage
+            1. Download `UxPlay-2.0.0.1736.zip` from the [v2.0.0.1736 release](https://github.com/idleLovely/uxplay-windows-airplay/releases/tag/v2.0.0.1736) and extract it.
+            2. Drop `UxPlayControl-win-x64.exe` in the same folder (or click **Locate...** inside the app).
+            3. Double-click `UxPlayControl` — no .NET runtime install required.
+          files: |
+            release-assets/UxPlayControl-*.exe
+            release-assets/SHA256SUMS.txt
