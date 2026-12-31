@@ -1,48 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 156" width="900" height="156" role="img" aria-label="UxPlay for Windows — AirPlay 2 Receiver">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 184" width="900" height="184" role="img" aria-label="UxPlay for Windows: AirPlay 2 screen mirroring and lossless ALAC audio receiver for Windows 10 and 11.">
   <defs>
-    <linearGradient id="ubg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#09090B"/>
-      <stop offset="100%" stop-color="#0E0B0E"/>
+    <linearGradient id="uxRepoDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141416" />
+      <stop offset="100%" stop-color="#070709" />
     </linearGradient>
-    <radialGradient id="uglow" cx="85%" cy="50%" r="34%">
-      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#E11D48" stop-opacity="0"/>
+    <radialGradient id="uxRepoGlowDark" cx="85%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#2997FF" stop-opacity="0.16" />
+      <stop offset="60%" stop-color="#2997FF" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#2997FF" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="uline" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#E11D48"/>
-      <stop offset="38%" stop-color="#E11D48" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    <linearGradient id="uxRepoRimDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.15" />
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </linearGradient>
-    <clipPath id="uclip">
-      <rect x="1" y="1" width="898" height="154" rx="12"/>
+    <clipPath id="uxRepoClipDark">
+      <rect x="0.5" y="0.5" width="899" height="183" rx="20" />
     </clipPath>
   </defs>
 
-  <style>
-    .sans { font-family: 'Segoe UI', 'SF Pro Display', system-ui, -apple-system, sans-serif; }
-    .mono { font-family: 'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace; }
-    @keyframes wave { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
-    .w1 { animation: wave 2s ease-in-out infinite; }
-    .w2 { animation: wave 2s ease-in-out infinite 0.4s; }
-    @media (prefers-reduced-motion: reduce) { .w1, .w2 { animation: none; } }
-  </style>
+  <g clip-path="url(#uxRepoClipDark)">
+    <rect x="0" y="0" width="900" height="184" fill="url(#uxRepoDark)" />
+    <rect x="0" y="0" width="900" height="184" fill="url(#uxRepoGlowDark)" />
+  </g>
+  <rect x="1.5" y="1.5" width="897" height="181" rx="19" fill="none" stroke="url(#uxRepoRimDark)" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="899" height="183" rx="20" fill="none" stroke="#2A2A2E" stroke-width="1" />
 
-  <rect x="1" y="1" width="898" height="154" rx="12" fill="url(#ubg)" stroke="#1D1D24" stroke-width="1"/>
-
-  <g clip-path="url(#uclip)">
-    <rect x="0" y="0" width="900" height="156" fill="url(#uglow)"/>
-    <rect x="0" y="1" width="900" height="1.5" fill="url(#uline)"/>
+  <!-- Subtle @idleLovely signature header line -->
+  <g transform="translate(44, 30)">
+    <rect x="0" y="0" width="20" height="20" rx="5" fill="#1C1C1F" stroke="#323236" stroke-width="1" />
+    <circle cx="7.2" cy="6.6" r="1.15" fill="#2997FF" />
+    <rect x="6.2" y="8.8" width="1.9" height="5.3" rx="0.95" fill="#F5F5F7" />
+    <path fill="#F5F5F7" d="M10.1 5.9a0.95 0.95 0 0 1 1.9 0v6.4h2.2a0.95 0.95 0 1 1 0 1.9h-3.15a0.95 0.95 0 0 1-0.95-0.95V5.9z" />
+    <text x="28" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#8E8E93">idleLovely  ·  Open-Source Windows Utility</text>
   </g>
 
-  <text x="42" y="76" class="sans" font-size="38" font-weight="700" letter-spacing="-1.2" fill="#FAFAFA">UxPlay for Windows</text>
-  <text x="44" y="106" class="sans" font-size="13.8" fill="#8A8A96">Free, open-source AirPlay 2 screen &amp; audio receiver for Windows 10/11.</text>
-  <text x="44" y="130" class="mono" font-size="10.2" fill="#52525B">GPL-3.0  ·  NO ADS  ·  NO SUBSCRIPTION</text>
+  <text x="44" y="92" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.9" fill="#F5F5F7">UxPlay for Windows</text>
+  <text x="44" y="122" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#A1A1A6">AirPlay 2 4K60 HEVC mirroring &amp; lossless ALAC audio, paired with UxPlay Control v3.0.0.</text>
 
-  <!-- Minimal AirPlay Icon -->
-  <g transform="translate(766, 46)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="8" y="8" width="64" height="42" rx="6" stroke="#3A3A46" stroke-width="1.6"/>
-    <path class="w1" d="M 32 32 A 10 10 0 0 1 48 32" stroke="#E11D48" stroke-width="1.6"/>
-    <path class="w2" d="M 26 26 A 18 18 0 0 1 54 26" stroke="#FDA4AF" stroke-width="1.4"/>
-    <polygon points="40,42 50,56 30,56" fill="#E11D48"/>
+  <rect x="44" y="142" width="32" height="3" rx="1.5" fill="#2997FF" />
+  <text x="88" y="148" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#8E8E93">Windows 10/11 x64  ·  GPL-3.0  ·  No Ads  ·  English &amp; العربية</text>
+
+  <!-- Minimal Studio AirPlay 2 Emblem -->
+  <g transform="translate(744, 48)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="110" height="88" rx="16" fill="#18181B" stroke="#2F2F34" stroke-width="1" />
+    <rect x="23" y="18" width="64" height="40" rx="6" stroke="#A1A1A6" stroke-width="2" />
+    <path d="M 47 40 A 10 10 0 0 1 63 40" stroke="#2997FF" stroke-width="2.2" />
+    <path d="M 40 33 A 18 18 0 0 1 70 33" stroke="#2997FF" stroke-opacity="0.45" stroke-width="1.8" />
+    <polygon points="55,50 66,67 44,67" fill="#2997FF" />
   </g>
 </svg>

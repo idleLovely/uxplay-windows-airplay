@@ -63,9 +63,9 @@ jobs:
           name: "UxPlay Control ${{ github.ref_name }}"
           generate_release_notes: true
           body: |
-            ## UxPlay Control ${{ github.ref_name }} — Companion Control Center for Windows 10/11
+            ## UxPlay Control ${{ github.ref_name }}: Companion Control Center for Windows 10/11
 
-            Obsidian Crimson Noir companion app for `uxplay-windows.exe`:
+            Native Windows companion app for `uxplay-windows.exe`:
             - **Bilingual UI (English LTR & العربية RTL)**: Instant 1-click language switch with full RTL layout and persisted preferences in `%APPDATA%\UxPlayControl\settings.json`.
             - **1-Click Presets**: *Balanced 1080p*, *4K Cinema (HEVC)*, *Low-Latency Gaming*, *Audio Only (ALAC)*, and *Secure Presentation*.
             - **System Health & 1-Click Auto-Fix**: Inspects and repairs Bonjour Service, Windows Defender Firewall, and Network Profile (Private vs Public).
@@ -76,7 +76,7 @@ jobs:
             ### Usage
             1. Download `UxPlay-2.0.0.1736.zip` from the [v2.0.0.1736 release](https://github.com/idleLovely/uxplay-windows-airplay/releases/tag/v2.0.0.1736) and extract it.
             2. Place `UxPlayControl-${{ github.ref_name }}-win-x64.exe` in the same folder (or click **Locate...** inside the app).
-            3. Launch `UxPlayControl` — self-contained single-file `.exe`, no .NET runtime installation required.
+            3. Launch `UxPlayControl` (self-contained single-file `.exe`, no .NET runtime installation required).
           files: |
             release-assets/UxPlayControl-*.exe
             release-assets/SHA256SUMS.txt

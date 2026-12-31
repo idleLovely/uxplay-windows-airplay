@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="UxPlay for Windows — AirPlay 2 Receiver" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.png" />
+    <img src="./assets/banner-dark.png" alt="UxPlay for Windows: AirPlay 2 Receiver" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
@@ -13,7 +17,7 @@
 
 ## What is UxPlay for Windows?
 
-[UxPlay](https://github.com/FDH2/UxPlay) is an open-source **AirPlay 2** receiver (GPL-3.0), packaged for Windows by [leapbtw/uxplay-windows](https://github.com/leapbtw/uxplay-windows). Paired with **UxPlay Control v3.0.0**, it turns your Windows 10/11 PC into a fast, ad-free AirPlay receiver — a clean open-source replacement for LonelyScreen.
+[UxPlay](https://github.com/FDH2/UxPlay) is an open-source **AirPlay 2** receiver (GPL-3.0), packaged for Windows by [leapbtw/uxplay-windows](https://github.com/leapbtw/uxplay-windows). Paired with **UxPlay Control v3.0.0**, it turns your Windows 10/11 PC into a fast, ad-free AirPlay receiver, a clean open-source replacement for LonelyScreen.
 
 | Included | Zero Bloat |
 | :--- | :--- |
@@ -44,7 +48,7 @@
 | Requirement | Details |
 | :--- | :--- |
 | **OS** | Windows 10 (1809+) or Windows 11 (`x64`) |
-| **Bonjour** | **Required** — bundled with [iTunes](https://www.apple.com/itunes/), or install [Bonjour for Windows](https://bonjour.apple.com/download/) standalone |
+| **Bonjour** | **Required**: bundled with [iTunes](https://www.apple.com/itunes/), or install [Bonjour for Windows](https://bonjour.apple.com/download/) standalone |
 | **Network** | Apple device and Windows PC on the **same Wi-Fi / LAN** |
 
 ---
@@ -72,7 +76,7 @@
 | `-n NAME` | Custom receiver name shown in Apple Screen Mirroring |
 | `-nh` | Hide `@hostname` suffix from the displayed name |
 | `-s wxh[@r]` | Request a specific resolution & refresh rate (default `1920x1080@60`) |
-| `-fps n` | Maximum streaming framerate (`1`–`240`) |
+| `-fps n` | Maximum streaming framerate (`1` to `240`) |
 | `-al x` | Audio latency in seconds (default `0.25`, e.g. `0.1` for low latency) |
 | `-h265` | Enable HEVC / 4K streaming |
 | `-fs` | Start in fullscreen mode (`D3D11` / `D3D12`) |

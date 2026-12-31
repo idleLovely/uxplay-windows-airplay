@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="UxPlay for Windows — مستقبل AirPlay 2 لويندوز" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.png" />
+    <img src="./assets/banner-dark.png" alt="UxPlay for Windows: مستقبل AirPlay 2 لويندوز" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
@@ -15,7 +19,7 @@
 
 ## وش هذا البرنامج؟
 
-[UxPlay](https://github.com/FDH2/UxPlay) هو مستقبل **AirPlay 2** مفتوح المصدر برخصة GPL-3.0، جهّزه للويندوز فريق [leapbtw/uxplay-windows](https://github.com/leapbtw/uxplay-windows). ومع أداة **UxPlay Control v3.0.0** يتحوّل جهازك إلى مستقبل Apple TV احترافي — بديل مجاني ونظيف تماماً لـ LonelyScreen.
+[UxPlay](https://github.com/FDH2/UxPlay) هو مستقبل **AirPlay 2** مفتوح المصدر برخصة GPL-3.0، جهّزه للويندوز فريق [leapbtw/uxplay-windows](https://github.com/leapbtw/uxplay-windows). ومع أداة **UxPlay Control v3.0.0** يتحوّل جهازك إلى مستقبل Apple TV احترافي، بديل مجاني ونظيف تماماً لـ LonelyScreen.
 
 - يعكس شاشة الآيفون، الآيباد، أو الماك على ويندوز لحظة بلحظة عبر الواي فاي حتى دقة `4K@60` HEVC.
 - يبث الصوت بما فيه Apple Music بصيغة ALAC بدون ضغط.
@@ -43,7 +47,7 @@
 | المتطلب | التفاصيل |
 | :--- | :--- |
 | **نظام التشغيل** | Windows 10 (1809+) أو Windows 11 (`x64`) |
-| **Bonjour** | **مطلوب** — يجي مع [iTunes](https://www.apple.com/itunes/) أو نزّل [Bonjour for Windows](https://bonjour.apple.com/download/) لحاله |
+| **Bonjour** | **مطلوب:** يجي مع [iTunes](https://www.apple.com/itunes/) أو نزّل [Bonjour for Windows](https://bonjour.apple.com/download/) لحاله |
 | **الشبكة** | جهاز أبل والكمبيوتر على **نفس شبكة الواي فاي** |
 
 ---
@@ -149,7 +153,7 @@ taskkill /F /IM uxplay-windows.exe
 
 ## حدود معروفة
 
-- **محتوى DRM ما يشتغل** — مثل Netflix و Apple TV+ و YouTube Premium المحمي بـ FairPlay.
+- **محتوى DRM ما يشتغل:** مثل Netflix و Apple TV+ و YouTube Premium المحمي بـ FairPlay.
 - **الشاشة الكاملة** تحتاج خيار `-fs`.
 - **الدقة الافتراضية** `1920x1080@60`، ولدقة 4K استخدم `-h265`.
 
