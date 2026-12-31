@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.ServiceProcess;
 using System.Text;
+using UxPlayControl.Core.Abstractions;
 using UxPlayControl.Core.Models;
 using UxPlayControl.Core.Services;
 
@@ -13,16 +14,14 @@ namespace UxPlayControl.Services;
 /// </summary>
 public sealed class WindowsDiagnosticsService(
     ArgumentsPathResolver pathResolver,
-    UxPlayProcessService processService)
+    IUxPlayProcessService processService) : IDiagnosticsService
 {
     private readonly ArgumentsPathResolver _pathResolver =
         pathResolver ?? throw new ArgumentNullException(nameof(pathResolver));
-    private readonly UxPlayProcessService _processService =
+    private readonly IUxPlayProcessService _processService =
         processService ?? throw new ArgumentNullException(nameof(processService));
 
-    /// <summary>
-    /// Captures a fresh diagnostic snapshot of Bonjour, Firewall, Network, and UxPlay status.
-    /// </summary>
+    /// <inheritdoc />
     public async Task<DiagnosticSnapshot> InspectAsync(CancellationToken cancellationToken = default)
     {
         string? exePath = _processService.FindExecutablePath();
@@ -46,10 +45,7 @@ public sealed class WindowsDiagnosticsService(
             argsPath);
     }
 
-    /// <summary>
-    /// Runs an elevated PowerShell script to auto-fix detected prerequisite issues.
-    /// </summary>
-    /// <returns><see langword="true"/> when the elevated repair exited with code 0; <see langword="false"/> if canceled by the user.</returns>
+    /// <inheritdoc />
     public async Task<(bool Succeeded, string Message)> RunAutoFixAsync(
         DiagnosticSnapshot snapshot,
         CancellationToken cancellationToken = default)
@@ -116,7 +112,8 @@ public sealed class WindowsDiagnosticsService(
                         "Bonjour Service",
                         "Not installed (required for AirPlay discovery)",
                         CheckSeverity.Error,
-                        CanAutoFix: false));
+                        CanAutoFix: false,
+                        HealthStatusCode.BonjourNotInstalled));
             }
 
             using (service)
@@ -129,7 +126,8 @@ public sealed class WindowsDiagnosticsService(
                             "Bonjour Service",
                             "Running",
                             CheckSeverity.Ok,
-                            CanAutoFix: false));
+                            CanAutoFix: false,
+                            HealthStatusCode.BonjourRunning));
                 }
 
                 return (
@@ -138,7 +136,9 @@ public sealed class WindowsDiagnosticsService(
                         "Bonjour Service",
                         $"Installed but {service.Status} — click Auto-Fix to start",
                         CheckSeverity.Warning,
-                        CanAutoFix: true));
+                        CanAutoFix: true,
+                        HealthStatusCode.BonjourStopped,
+                        service.Status.ToString()));
             }
         }
         catch (Exception ex)
@@ -149,7 +149,9 @@ public sealed class WindowsDiagnosticsService(
                     "Bonjour Service",
                     $"Could not query service ({ex.Message})",
                     CheckSeverity.Warning,
-                    CanAutoFix: false));
+                    CanAutoFix: false,
+                    HealthStatusCode.BonjourQueryFailed,
+                    ex.Message));
         }
     }
 
@@ -163,7 +165,8 @@ public sealed class WindowsDiagnosticsService(
                 "Windows Firewall",
                 "Locate uxplay-windows.exe to verify firewall rule",
                 CheckSeverity.Warning,
-                CanAutoFix: false);
+                CanAutoFix: false,
+                HealthStatusCode.FirewallExeNotLocated);
         }
 
         string quotedExe = DiagnosticsCommandBuilder.QuotePowerShellLiteral(exePath);
@@ -182,14 +185,16 @@ public sealed class WindowsDiagnosticsService(
                 "Windows Firewall",
                 "Inbound rule allowed for uxplay-windows.exe",
                 CheckSeverity.Ok,
-                CanAutoFix: false);
+                CanAutoFix: false,
+                HealthStatusCode.FirewallAllowed);
         }
 
         return new HealthCheckResult(
             "Windows Firewall",
             "No inbound allow rule found for uxplay-windows.exe",
             CheckSeverity.Warning,
-            CanAutoFix: true);
+            CanAutoFix: true,
+            HealthStatusCode.FirewallMissing);
     }
 
     private static async Task<HealthCheckResult> CheckNetworkAsync(CancellationToken cancellationToken)
@@ -207,7 +212,8 @@ public sealed class WindowsDiagnosticsService(
                 "Network Profile",
                 "No active network detected",
                 CheckSeverity.Warning,
-                CanAutoFix: false);
+                CanAutoFix: false,
+                HealthStatusCode.NetworkNone);
         }
 
         string[] parts = output.Split('|', 2, StringSplitOptions.TrimEntries);
@@ -221,14 +227,18 @@ public sealed class WindowsDiagnosticsService(
                 "Network Profile",
                 $"{netName} ({category})",
                 CheckSeverity.Ok,
-                CanAutoFix: false);
+                CanAutoFix: false,
+                HealthStatusCode.NetworkPrivateOrDomain,
+                netName);
         }
 
         return new HealthCheckResult(
             "Network Profile",
             $"{netName} is Public — AirPlay prefers Private",
             CheckSeverity.Warning,
-            CanAutoFix: true);
+            CanAutoFix: true,
+            HealthStatusCode.NetworkPublic,
+            netName);
     }
 
     private static async Task<(int ExitCode, string StdOut)> RunPowerShellReadOnlyAsync(

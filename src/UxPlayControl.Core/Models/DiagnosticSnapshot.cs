@@ -34,17 +34,60 @@ public enum BonjourState
 }
 
 /// <summary>
+/// Canonical status codes enabling instant language switching of diagnostic details.
+/// </summary>
+public enum HealthStatusCode
+{
+    /// <summary>Uses the raw <see cref="HealthCheckResult.Detail"/> text verbatim.</summary>
+    Custom = 0,
+
+    /// <summary>Bonjour Service is running normally.</summary>
+    BonjourRunning,
+
+    /// <summary>Bonjour Service is installed but stopped.</summary>
+    BonjourStopped,
+
+    /// <summary>Bonjour Service is not installed.</summary>
+    BonjourNotInstalled,
+
+    /// <summary>Bonjour Service query failed.</summary>
+    BonjourQueryFailed,
+
+    /// <summary>Executable path is needed before verifying firewall rule.</summary>
+    FirewallExeNotLocated,
+
+    /// <summary>Inbound allow rule is present for uxplay-windows.exe.</summary>
+    FirewallAllowed,
+
+    /// <summary>Inbound allow rule is missing for uxplay-windows.exe.</summary>
+    FirewallMissing,
+
+    /// <summary>No active network profile detected.</summary>
+    NetworkNone,
+
+    /// <summary>Active network uses Private or DomainAuthenticated category.</summary>
+    NetworkPrivateOrDomain,
+
+    /// <summary>Active network uses Public category.</summary>
+    NetworkPublic,
+}
+
+/// <summary>
 /// Result of a single prerequisite health check.
 /// </summary>
 /// <param name="Title">Short display label for the check.</param>
 /// <param name="Detail">Human-readable status description.</param>
 /// <param name="Severity">Health severity level.</param>
 /// <param name="CanAutoFix">Whether elevated auto-fix can resolve this check.</param>
+/// <param name="StatusCode">Structured code for instant bilingual formatting.</param>
+/// <param name="StatusArg">Optional argument (such as network name or error text) for localized formatting.</param>
 public sealed record HealthCheckResult(
     string Title,
     string Detail,
     CheckSeverity Severity,
-    bool CanAutoFix);
+    bool CanAutoFix,
+    HealthStatusCode StatusCode = HealthStatusCode.Custom,
+    string? StatusArg = null);
 
 /// <summary>
 /// Aggregated snapshot of Windows prerequisites and UxPlay runtime status.

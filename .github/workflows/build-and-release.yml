@@ -60,19 +60,23 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          name: "UxPlay Control ${{ github.ref_name }}"
           generate_release_notes: true
           body: |
-            ## UxPlay Control — Companion App for Windows 10/11
+            ## UxPlay Control ${{ github.ref_name }} — Companion Control Center for Windows 10/11
 
-            Minimal dark companion utility for `uxplay-windows.exe`:
-            - **System Health & 1-Click Auto-Fix**: Checks Bonjour Service, Windows Defender Firewall, and Network Profile (Private vs Public).
-            - **Visual `arguments.txt` Editor**: Configure AirPlay receiver name (`-n`), `-nh`, 4K HEVC (`-h265`), fullscreen (`-fs`), PIN (`-pin`), resolution (`-s`), and audio latency (`-al`) with live preview.
-            - **Quick Process Control**: Start, stop, or restart `uxplay-windows.exe` from one window.
+            Obsidian Crimson Noir companion app for `uxplay-windows.exe`:
+            - **Bilingual UI (English LTR & العربية RTL)**: Instant 1-click language switch with full RTL layout and persisted preferences in `%APPDATA%\UxPlayControl\settings.json`.
+            - **1-Click Presets**: *Balanced 1080p*, *4K Cinema (HEVC)*, *Low-Latency Gaming*, *Audio Only (ALAC)*, and *Secure Presentation*.
+            - **System Health & 1-Click Auto-Fix**: Inspects and repairs Bonjour Service, Windows Defender Firewall, and Network Profile (Private vs Public).
+            - **Expanded Visual `arguments.txt` Editor**: Configure `-n`, `-nh`, `-s`, `-fps`, `-al`, `-h265`, `-fs`, `-pin[xxxx]`, `-reg`, `-r R|L`, `-f H|V|I`, `-vs`, `-vsync`, `-avdec`, `-nohold`, and `-reset` while preserving custom flags and `#` comments losslessly.
+            - **System Tray, Startup & Single-Instance**: Native tray icon with quick preset switching, *Minimize to tray on close*, and *Launch at Windows startup* (no admin rights required).
+            - **Live Activity Log Drawer & Update Checker**: Real-time `stdout`/`stderr` capture with connection status indicator, copy/export/clear tools, and non-blocking GitHub release alerts.
 
             ### Usage
             1. Download `UxPlay-2.0.0.1736.zip` from the [v2.0.0.1736 release](https://github.com/idleLovely/uxplay-windows-airplay/releases/tag/v2.0.0.1736) and extract it.
-            2. Drop `UxPlayControl-win-x64.exe` in the same folder (or click **Locate...** inside the app).
-            3. Double-click `UxPlayControl` — no .NET runtime install required.
+            2. Place `UxPlayControl-${{ github.ref_name }}-win-x64.exe` in the same folder (or click **Locate...** inside the app).
+            3. Launch `UxPlayControl` — self-contained single-file `.exe`, no .NET runtime installation required.
           files: |
             release-assets/UxPlayControl-*.exe
             release-assets/SHA256SUMS.txt

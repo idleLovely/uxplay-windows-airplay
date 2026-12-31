@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/idleLovely/uxplay-windows-airplay/releases/latest"><strong>Latest Release</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/idleLovely/uxplay-windows-airplay/releases/latest"><strong>Latest Release (v3.0.0)</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/idleLovely/uxplay-windows-airplay/releases/tag/v2.0.0.1736">UxPlay Receiver ZIP</a> &nbsp;·&nbsp;
   <a href="./README_EN.md">English</a> &nbsp;·&nbsp;
   <a href="./README_AR.md">العربية</a> &nbsp;·&nbsp;
@@ -12,28 +12,36 @@
 
 ---
 
-Mirror any iPhone, iPad, or Mac screen + audio to Windows 10/11 over Wi-Fi — free, open-source replacement for LonelyScreen. Includes **UxPlay Control**, a minimal C#/.NET companion app for 1-click Bonjour/Firewall fixes and visual `arguments.txt` configuration.
+Mirror any iPhone, iPad, or Mac screen + lossless ALAC audio to Windows 10/11 over Wi-Fi — a free, open-source replacement for LonelyScreen. Includes **UxPlay Control v3.0.0**, a bilingual (**English LTR / العربية RTL**) C#/.NET 10 companion center with 1-click presets, Bonjour/Firewall auto-fix, system tray integration, live connection logging, and visual `arguments.txt` configuration.
 
 <p dir="rtl">
-بديل مجاني ومفتوح المصدر لـ LonelyScreen — اعكس شاشة وصوت أي جهاز أبل على ويندوز 10/11 عبر الواي فاي، بدون إعلانات أو اشتراكات، مع أداة <strong>UxPlay Control</strong> لإصلاح Bonjour والجدار الناري وتعديل الإعدادات بضغطة زر.
+بديل مجاني ومفتوح المصدر لـ LonelyScreen — اعكس شاشة وصوت أي جهاز أبل على ويندوز 10/11 عبر الواي فاي بدون إعلانات أو اشتراكات، مع أداة <strong>UxPlay Control v3.0.0</strong> ثنائية اللغة (العربية RTL / الإنجليزية LTR) للإعدادات الجاهزة بضغطة زر، وإصلاح Bonjour والجدار الناري، وأيقونة شريط المهام، وسجل الاتصال المباشر.
 </p>
+
+### Highlights in `UxPlay Control v3.0.0`
+
+- **Bilingual UI (`EN` / `عربي`)**: Instant runtime language & `LTR`/`RTL` toggle persisted in `%APPDATA%\UxPlayControl\settings.json`.
+- **1-Click Streaming Presets**: *Balanced 1080p*, *4K Cinema (HEVC)*, *Low-Latency Gaming*, *Audio Only (ALAC)*, and *Secure Presentation*.
+- **Desktop & Tray Integration**: Native System Tray menu, *Minimize to tray on close*, *Launch at Windows startup* (`HKCU\...\Run`), and Single-Instance window activation.
+- **Expanded `arguments.txt` Engine**: Visual controls for `-r R|L`, `-f H|V|I`, `-fps`, `-vs`, `-vsync`, `-avdec`, `-reg`, `-nohold`, `-reset`, and `-pin[xxxx]` with lossless round-trip preservation of `#` comments and custom flags.
+- **Live Activity Log Drawer & Update Checker**: Bounded ring-buffer `stdout`/`stderr` capture with live AirPlay connection status and non-blocking GitHub release alerts.
 
 ### Quick Start
 
-1. Download [`UxPlay-2.0.0.1736.zip`](https://github.com/idleLovely/uxplay-windows-airplay/releases/tag/v2.0.0.1736) and extract it.
-2. *(Optional)* Download **`UxPlayControl`** from the [latest release](https://github.com/idleLovely/uxplay-windows-airplay/releases/latest) and place it beside `uxplay-windows.exe` to auto-fix Bonjour / Firewall / Network and configure 4K, PIN, or custom name visually.
-3. Run `uxplay-windows.exe` (or start it from `UxPlayControl`), open **Screen Mirroring** on your Apple device, and select your PC.
+1. Download [`UxPlay-2.0.0.1736.zip`](https://github.com/idleLovely/uxplay-windows-airplay/releases/tag/v2.0.0.1736) and extract it (e.g. `C:\UxPlay`).
+2. Download **`UxPlayControl`** (`v3.0.0`) from the [latest release](https://github.com/idleLovely/uxplay-windows-airplay/releases/latest) and place it beside `uxplay-windows.exe`.
+3. Launch `UxPlayControl.exe`, pick a 1-click preset or click **Start**, then open **Control Center → Screen Mirroring** on your Apple device and select your PC.
 
 Full guides & troubleshooting: [English](./README_EN.md) · [العربية](./README_AR.md)
 
-### Build `UxPlayControl` from Source
+### Build & Test `UxPlayControl` from Source
 
 ```powershell
-dotnet test UxPlayControl.sln -c Release
 dotnet build UxPlayControl.sln -c Release
+dotnet test UxPlayControl.sln -c Release
 ```
 
 ### Credits
 
 - [FDH2/UxPlay](https://github.com/FDH2/UxPlay) — AirPlay 2 engine
-- [leapbtw/uxplay-windows](https://github.com/leapbtw/uxplay-windows) — Windows packaging & tray icon
+- [leapbtw/uxplay-windows](https://github.com/leapbtw/uxplay-windows) — Windows packaging & runtime bundle

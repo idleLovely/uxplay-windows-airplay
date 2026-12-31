@@ -1,48 +1,66 @@
 using System.Diagnostics;
 using System.IO;
-using System.Text.Json;
+using System.Text;
+using UxPlayControl.Core.Abstractions;
+using UxPlayControl.Core.Models;
 
 namespace UxPlayControl.Services;
 
 /// <summary>
-/// Locates and manages the <c>uxplay-windows.exe</c> process lifecycle.
+/// Locates, manages, and captures live stdout/stderr and session logs from <c>uxplay-windows.exe</c>.
 /// </summary>
-public sealed class UxPlayProcessService
+public sealed class UxPlayProcessService : IUxPlayProcessService
 {
     private const string ProcessName = "uxplay-windows";
     private const string ExeFileName = "uxplay-windows.exe";
 
-    private static readonly string SettingsPath = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "idleLovely",
-        "UxPlayControl",
-        "settings.json");
+    private readonly ISettingsStore _settingsStore;
+    private readonly ExternalSessionLogTailer _externalTailer;
+    private readonly Lock _processLock = new();
+
+    private Process? _managedProcess;
+    private bool _disposed;
 
     /// <summary>
-    /// Checks whether any <c>uxplay-windows</c> process is currently running.
+    /// Initializes a new instance of <see cref="UxPlayProcessService"/>.
     /// </summary>
-    public bool IsRunning()
+    /// <param name="settingsStore">Settings store used to persist custom executable paths.</param>
+    public UxPlayProcessService(ISettingsStore settingsStore)
     {
-        Process[] procs = Process.GetProcessesByName(ProcessName);
-        try
+        _settingsStore = settingsStore ?? throw new ArgumentNullException(nameof(settingsStore));
+        _externalTailer = new ExternalSessionLogTailer(
+            ProcessName,
+            line => EmitLog("log", line),
+            () => RunningStateChanged?.Invoke(this, false));
+
+        if (IsAnyProcessRunning())
         {
-            return procs.Length > 0;
-        }
-        finally
-        {
-            foreach (Process p in procs)
-            {
-                p.Dispose();
-            }
+            _externalTailer.EnsureStarted();
         }
     }
 
-    /// <summary>
-    /// Attempts to locate <c>uxplay-windows.exe</c> from saved settings or standard directories.
-    /// </summary>
+    /// <inheritdoc />
+    public event EventHandler<UxPlayLogEntry>? LogReceived;
+
+    /// <inheritdoc />
+    public event EventHandler<bool>? RunningStateChanged;
+
+    /// <inheritdoc />
+    public bool IsRunning()
+    {
+        bool running = IsAnyProcessRunning();
+        if (running && HasNoManagedProcess())
+        {
+            _externalTailer.EnsureStarted();
+        }
+
+        return running;
+    }
+
+    /// <inheritdoc />
     public string? FindExecutablePath()
     {
-        string? saved = LoadSavedPath();
+        string? saved = _settingsStore.Load().UxPlayExecutablePath;
         if (!string.IsNullOrWhiteSpace(saved) && File.Exists(saved))
         {
             return saved;
@@ -64,7 +82,6 @@ public sealed class UxPlayProcessService
             }
         }
 
-        // Check running process executable path if active
         Process[] procs = Process.GetProcessesByName(ProcessName);
         try
         {
@@ -80,7 +97,7 @@ public sealed class UxPlayProcessService
                 }
                 catch
                 {
-                    // Access denied or exited process
+                    // Process exited or access denied
                 }
             }
         }
@@ -95,26 +112,15 @@ public sealed class UxPlayProcessService
         return null;
     }
 
-    /// <summary>
-    /// Saves a user-selected <c>uxplay-windows.exe</c> path for future launches.
-    /// </summary>
+    /// <inheritdoc />
     public void SaveExecutablePath(string exePath)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(exePath);
-
-        string? dir = Path.GetDirectoryName(SettingsPath);
-        if (!string.IsNullOrEmpty(dir))
-        {
-            Directory.CreateDirectory(dir);
-        }
-
-        string json = JsonSerializer.Serialize(new CompanionSettings(exePath));
-        File.WriteAllText(SettingsPath, json);
+        AppSettings current = _settingsStore.Load();
+        _settingsStore.Save(current with { UxPlayExecutablePath = exePath.Trim() });
     }
 
-    /// <summary>
-    /// Starts <c>uxplay-windows.exe</c> using its directory as working directory.
-    /// </summary>
+    /// <inheritdoc />
     public void Start(string exePath)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(exePath);
@@ -123,20 +129,55 @@ public sealed class UxPlayProcessService
             throw new FileNotFoundException("Could not find uxplay-windows.exe.", exePath);
         }
 
+        _externalTailer.Stop();
+        DetachManagedProcess();
+
         ProcessStartInfo psi = new()
         {
             FileName = exePath,
             WorkingDirectory = Path.GetDirectoryName(exePath) ?? AppContext.BaseDirectory,
-            UseShellExecute = true,
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8,
+            CreateNoWindow = false,
         };
-        Process.Start(psi);
+
+        Process proc = new()
+        {
+            StartInfo = psi,
+            EnableRaisingEvents = true,
+        };
+
+        proc.OutputDataReceived += OnStdoutReceived;
+        proc.ErrorDataReceived += OnStderrReceived;
+        proc.Exited += OnManagedProcessExited;
+
+        if (!proc.Start())
+        {
+            proc.Dispose();
+            throw new InvalidOperationException("Failed to start uxplay-windows.exe.");
+        }
+
+        lock (_processLock)
+        {
+            _managedProcess = proc;
+        }
+
+        proc.BeginOutputReadLine();
+        proc.BeginErrorReadLine();
+
+        EmitLog("stdout", $"Started receiver: {exePath}");
+        RunningStateChanged?.Invoke(this, true);
     }
 
-    /// <summary>
-    /// Stops all running <c>uxplay-windows</c> instances cleanly.
-    /// </summary>
+    /// <inheritdoc />
     public async Task StopAsync(CancellationToken cancellationToken = default)
     {
+        _externalTailer.Stop();
+        DetachManagedProcess();
+
         Process[] procs = Process.GetProcessesByName(ProcessName);
         try
         {
@@ -152,7 +193,7 @@ public sealed class UxPlayProcessService
                 }
                 catch
                 {
-                    // Process already exited
+                    // Already exited
                 }
             }
         }
@@ -163,11 +204,12 @@ public sealed class UxPlayProcessService
                 p.Dispose();
             }
         }
+
+        EmitLog("stdout", "Receiver stopped.");
+        RunningStateChanged?.Invoke(this, false);
     }
 
-    /// <summary>
-    /// Stops any running <c>uxplay-windows</c> instance and starts a fresh one.
-    /// </summary>
+    /// <inheritdoc />
     public async Task RestartAsync(string exePath, CancellationToken cancellationToken = default)
     {
         await StopAsync(cancellationToken).ConfigureAwait(false);
@@ -175,23 +217,97 @@ public sealed class UxPlayProcessService
         Start(exePath);
     }
 
-    private static string? LoadSavedPath()
+    /// <inheritdoc />
+    public void Dispose()
     {
+        if (_disposed)
+        {
+            return;
+        }
+
+        _disposed = true;
+        _externalTailer.Dispose();
+        DetachManagedProcess();
+    }
+
+    private static bool IsAnyProcessRunning()
+    {
+        Process[] procs = Process.GetProcessesByName(ProcessName);
         try
         {
-            if (!File.Exists(SettingsPath))
-            {
-                return null;
-            }
-
-            string json = File.ReadAllText(SettingsPath);
-            return JsonSerializer.Deserialize<CompanionSettings>(json)?.UxPlayExecutablePath;
+            return procs.Length > 0;
         }
-        catch
+        finally
         {
-            return null;
+            foreach (Process p in procs)
+            {
+                p.Dispose();
+            }
         }
     }
 
-    private sealed record CompanionSettings(string? UxPlayExecutablePath);
+    private bool HasNoManagedProcess()
+    {
+        lock (_processLock)
+        {
+            return _managedProcess is null;
+        }
+    }
+
+    private void OnStdoutReceived(object sender, DataReceivedEventArgs e)
+    {
+        if (!string.IsNullOrWhiteSpace(e.Data)) EmitLog("stdout", e.Data);
+    }
+
+    private void OnStderrReceived(object sender, DataReceivedEventArgs e)
+    {
+        if (!string.IsNullOrWhiteSpace(e.Data)) EmitLog("stderr", e.Data);
+    }
+
+    private void OnManagedProcessExited(object? sender, EventArgs e)
+    {
+        EmitLog("stdout", "Receiver process exited.");
+        DetachManagedProcess();
+        RunningStateChanged?.Invoke(this, false);
+    }
+
+    private void EmitLog(string stream, string message)
+    {
+        if (!_disposed && !string.IsNullOrWhiteSpace(message))
+        {
+            LogReceived?.Invoke(this, new UxPlayLogEntry(DateTimeOffset.Now, stream, message.Trim()));
+        }
+    }
+
+    private void DetachManagedProcess()
+    {
+        Process? old;
+        lock (_processLock)
+        {
+            old = _managedProcess;
+            _managedProcess = null;
+        }
+
+        if (old is null)
+        {
+            return;
+        }
+
+        try
+        {
+            old.OutputDataReceived -= OnStdoutReceived;
+            old.ErrorDataReceived -= OnStderrReceived;
+            old.Exited -= OnManagedProcessExited;
+            old.CancelOutputRead();
+            old.CancelErrorRead();
+        }
+        catch
+        {
+            // Streams may not have active async reads
+        }
+        finally
+        {
+            old.Dispose();
+        }
+    }
 }

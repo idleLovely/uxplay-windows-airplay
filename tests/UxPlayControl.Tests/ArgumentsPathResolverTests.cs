@@ -1,43 +1,44 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using UxPlayControl.Core.Services;
+using Xunit;
 
 namespace UxPlayControl.Tests;
 
-[TestClass]
 public sealed class ArgumentsPathResolverTests
 {
-    [TestMethod]
+    [Fact]
     public void ResolveActivePath_MachineFileMissing_ReturnsUserPath()
     {
-        // Arrange
         ArgumentsPathResolver resolver = new(
             @"C:\Users\demo\AppData\Roaming",
             @"C:\ProgramData",
             _ => false);
 
-        // Act
         (string path, bool isMachine) = resolver.ResolveActivePath();
 
-        // Assert
-        Assert.IsFalse(isMachine);
-        Assert.AreEqual(@"C:\Users\demo\AppData\Roaming\leapbtw\uxplay-windows\arguments.txt", path);
+        Assert.False(isMachine);
+        Assert.Equal(@"C:\Users\demo\AppData\Roaming\leapbtw\uxplay-windows\arguments.txt", path);
     }
 
-    [TestMethod]
+    [Fact]
     public void ResolveActivePath_MachineFileExists_PrefersMachinePath()
     {
-        // Arrange
         string expectedMachine = Path.Combine(@"C:\ProgramData", "uxplay-windows", "arguments.txt");
         ArgumentsPathResolver resolver = new(
             @"C:\Users\demo\AppData\Roaming",
             @"C:\ProgramData",
             p => string.Equals(p, expectedMachine, StringComparison.OrdinalIgnoreCase));
 
-        // Act
         (string path, bool isMachine) = resolver.ResolveActivePath();
 
-        // Assert
-        Assert.IsTrue(isMachine);
-        Assert.AreEqual(expectedMachine, path);
+        Assert.True(isMachine);
+        Assert.Equal(expectedMachine, path);
+    }
+
+    [Fact]
+    public void Constructor_InvalidDirectories_ThrowsArgumentException()
+    {
+        Assert.ThrowsAny<ArgumentException>(() => new ArgumentsPathResolver("", @"C:\ProgramData", _ => false));
+        Assert.ThrowsAny<ArgumentException>(() => new ArgumentsPathResolver(@"C:\AppData", "   ", _ => false));
+        Assert.Throws<ArgumentNullException>(() => new ArgumentsPathResolver(@"C:\AppData", @"C:\ProgramData", null!));
     }
 }

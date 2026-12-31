@@ -1,0 +1,72 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- Header -->
+    <sys:String x:Key="StrAppTitle">UxPlay Control</sys:String>
+    <sys:String x:Key="StrRestart">Restart</sys:String>
+
+    <!-- System Health & Desktop Integration -->
+    <sys:String x:Key="StrSectionHealth">SYSTEM HEALTH</sys:String>
+    <sys:String x:Key="StrGetBonjour">Get Bonjour</sys:String>
+    <sys:String x:Key="StrAutoFix">Auto-Fix (Admin)</sys:String>
+    <sys:String x:Key="StrRefresh">Refresh</sys:String>
+    <sys:String x:Key="StrBonjourService">Bonjour Service</sys:String>
+    <sys:String x:Key="StrWindowsFirewall">Windows Firewall</sys:String>
+    <sys:String x:Key="StrNetworkProfile">Network Profile</sys:String>
+    <sys:String x:Key="StrMinimizeToTray">Minimize to tray on close</sys:String>
+    <sys:String x:Key="StrLaunchAtStartup">Launch at Windows startup</sys:String>
+
+    <!-- 1-Click Presets -->
+    <sys:String x:Key="StrSectionPresets">1-CLICK PRESETS</sys:String>
+    <sys:String x:Key="StrPresetsHint">Tuned profiles (preserves receiver name &amp; custom flags)</sys:String>
+
+    <!-- Receiver Settings -->
+    <sys:String x:Key="StrSectionSettings">RECEIVER SETTINGS</sys:String>
+    <sys:String x:Key="StrDeviceName">AirPlay Receiver Name (-n)</sys:String>
+    <sys:String x:Key="StrHideHostname">Hide @hostname (-nh)</sys:String>
+    <sys:String x:Key="StrResolution">Resolution &amp; Refresh (-s)</sys:String>
+    <sys:String x:Key="StrMaxFps">Max FPS (-fps)</sys:String>
+    <sys:String x:Key="StrAudioLatency">Audio Latency (-al)</sys:String>
+    <sys:String x:Key="StrLatencyTip">Seconds, e.g. 0.25 (leave blank for default)</sys:String>
+    <sys:String x:Key="StrHevc">HEVC / 4K (-h265)</sys:String>
+    <sys:String x:Key="StrFullscreen">Fullscreen (-fs)</sys:String>
+    <sys:String x:Key="StrRequirePin">Require PIN (-pin)</sys:String>
+    <sys:String x:Key="StrNoHold">Quick Client Switch (-nohold)</sys:String>
+
+    <!-- Advanced UxPlay Options -->
+    <sys:String x:Key="StrAdvancedHeader">Advanced UxPlay Options (-r, -f, -vs, -vsync, -avdec, -reg)</sys:String>
+    <sys:String x:Key="StrRotation">90° Rotation (-r)</sys:String>
+    <sys:String x:Key="StrRotNone">None (0°)</sys:String>
+    <sys:String x:Key="StrRotRight">90° Right / CW (-r R)</sys:String>
+    <sys:String x:Key="StrRotLeft">90° Left / CCW (-r L)</sys:String>
+    <sys:String x:Key="StrFlip">Flip / 180° (-f)</sys:String>
+    <sys:String x:Key="StrFlipNone">None</sys:String>
+    <sys:String x:Key="StrFlipInvert">180° Invert (-f I)</sys:String>
+    <sys:String x:Key="StrFlipHoriz">Horizontal (-f H)</sys:String>
+    <sys:String x:Key="StrFlipVert">Vertical (-f V)</sys:String>
+    <sys:String x:Key="StrVideoSink">Video Output (-vs)</sys:String>
+    <sys:String x:Key="StrSinkAuto">Auto (Default)</sys:String>
+    <sys:String x:Key="StrSinkD3D11">Direct3D 11 (d3d11videosink)</sys:String>
+    <sys:String x:Key="StrSinkD3D12">Direct3D 12 (d3d12videosink)</sys:String>
+    <sys:String x:Key="StrSinkAudioOnly">Audio Only — No Video (-vs 0)</sys:String>
+    <sys:String x:Key="StrVsync">A/V Sync (-vsync)</sys:String>
+    <sys:String x:Key="StrResetTimeout">Idle Reset Sec (-reset)</sys:String>
+    <sys:String x:Key="StrFixedPin">Fixed 4-Digit PIN (optional)</sys:String>
+    <sys:String x:Key="StrAvdec">Software H.264 Decode (-avdec)</sys:String>
+    <sys:String x:Key="StrKeepReg">Remember PIN Clients (-reg)</sys:String>
+    <sys:String x:Key="StrExtraFlags">Custom / Extra Flags (preserved verbatim)</sys:String>
+    <sys:String x:Key="StrPreviewLabel">ARGUMENTS.TXT PREVIEW</sys:String>
+
+    <!-- Live Activity & Connection Log Drawer -->
+    <sys:String x:Key="StrLogDrawerTitle">LIVE ACTIVITY &amp; CONNECTION LOG</sys:String>
+    <sys:String x:Key="StrCopyLog">Copy</sys:String>
+    <sys:String x:Key="StrSaveLog">Save...</sys:String>
+    <sys:String x:Key="StrClearLog">Clear</sys:String>
+
+    <!-- Footer -->
+    <sys:String x:Key="StrLocate">Locate...</sys:String>
+    <sys:String x:Key="StrSave">Save</sys:String>
+    <sys:String x:Key="StrSaveRestart">Save &amp; Restart</sys:String>
+
+</ResourceDictionary>

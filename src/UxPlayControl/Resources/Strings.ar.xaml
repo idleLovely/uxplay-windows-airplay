@@ -1,0 +1,72 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- Header -->
+    <sys:String x:Key="StrAppTitle">UxPlay Control</sys:String>
+    <sys:String x:Key="StrRestart">إعادة تشغيل</sys:String>
+
+    <!-- System Health & Desktop Integration -->
+    <sys:String x:Key="StrSectionHealth">فحص النظام والشبكة</sys:String>
+    <sys:String x:Key="StrGetBonjour">تحميل Bonjour</sys:String>
+    <sys:String x:Key="StrAutoFix">إصلاح تلقائي (مسؤول)</sys:String>
+    <sys:String x:Key="StrRefresh">تحديث</sys:String>
+    <sys:String x:Key="StrBonjourService">خدمة Bonjour</sys:String>
+    <sys:String x:Key="StrWindowsFirewall">جدار الحماية</sys:String>
+    <sys:String x:Key="StrNetworkProfile">ملف تعريف الشبكة</sys:String>
+    <sys:String x:Key="StrMinimizeToTray">تصغير إلى شريط المهام عند الإغلاق</sys:String>
+    <sys:String x:Key="StrLaunchAtStartup">التشغيل تلقائياً مع بداية ويندوز</sys:String>
+
+    <!-- 1-Click Presets -->
+    <sys:String x:Key="StrSectionPresets">الإعدادات الجاهزة بضغطة زر</sys:String>
+    <sys:String x:Key="StrPresetsHint">أوضاع مضبوطة مسبقاً (تحافظ على اسم المستقبل والأعلام المخصصة)</sys:String>
+
+    <!-- Receiver Settings -->
+    <sys:String x:Key="StrSectionSettings">إعدادات المستقبل</sys:String>
+    <sys:String x:Key="StrDeviceName">اسم المستقبل في قائمة AirPlay (-n)</sys:String>
+    <sys:String x:Key="StrHideHostname">إخفاء لاحقة @hostname (-nh)</sys:String>
+    <sys:String x:Key="StrResolution">الدقة ومعدل الإطارات (-s)</sys:String>
+    <sys:String x:Key="StrMaxFps">أقصى إطارات (-fps)</sys:String>
+    <sys:String x:Key="StrAudioLatency">تأخير الصوت بالثواني (-al)</sys:String>
+    <sys:String x:Key="StrLatencyTip">بالثواني، مثل 0.25 (اتركه فارغاً للقيمة الافتراضية)</sys:String>
+    <sys:String x:Key="StrHevc">تفعيل بث HEVC ودقة 4K (-h265)</sys:String>
+    <sys:String x:Key="StrFullscreen">وضع الشاشة الكاملة (-fs)</sys:String>
+    <sys:String x:Key="StrRequirePin">طلب رمز PIN (-pin)</sys:String>
+    <sys:String x:Key="StrNoHold">تبديل سريع بين الأجهزة (-nohold)</sys:String>
+
+    <!-- Advanced UxPlay Options -->
+    <sys:String x:Key="StrAdvancedHeader">خيارات UxPlay المتقدمة (التدوير، المزامنة، فك التشفير، السجل)</sys:String>
+    <sys:String x:Key="StrRotation">تدوير الشاشة 90° (-r)</sys:String>
+    <sys:String x:Key="StrRotNone">بدون تدوير (0°)</sys:String>
+    <sys:String x:Key="StrRotRight">90° لليمين (-r R)</sys:String>
+    <sys:String x:Key="StrRotLeft">90° لليسار (-r L)</sys:String>
+    <sys:String x:Key="StrFlip">قلب العرض / 180° (-f)</sys:String>
+    <sys:String x:Key="StrFlipNone">بدون قلب</sys:String>
+    <sys:String x:Key="StrFlipInvert">تدوير 180° (-f I)</sys:String>
+    <sys:String x:Key="StrFlipHoriz">قلب أفقي (-f H)</sys:String>
+    <sys:String x:Key="StrFlipVert">قلب عمودي (-f V)</sys:String>
+    <sys:String x:Key="StrVideoSink">مخرج عرض الفيديو (-vs)</sys:String>
+    <sys:String x:Key="StrSinkAuto">تلقائي (الافتراضي)</sys:String>
+    <sys:String x:Key="StrSinkD3D11">Direct3D 11 (d3d11videosink)</sys:String>
+    <sys:String x:Key="StrSinkD3D12">Direct3D 12 (d3d12videosink)</sys:String>
+    <sys:String x:Key="StrSinkAudioOnly">صوت فقط — بدون نافذة فيديو (-vs 0)</sys:String>
+    <sys:String x:Key="StrVsync">مزامنة الصوت والفيديو (-vsync)</sys:String>
+    <sys:String x:Key="StrResetTimeout">مهلة السكون بالثواني (-reset)</sys:String>
+    <sys:String x:Key="StrFixedPin">رمز PIN ثابت من 4 أرقام (اختياري)</sys:String>
+    <sys:String x:Key="StrAvdec">فك تشفير برمجي (-avdec)</sys:String>
+    <sys:String x:Key="StrKeepReg">تذكّر الأجهزة الموثوقة (-reg)</sys:String>
+    <sys:String x:Key="StrExtraFlags">خيارات سطر أوامر إضافية (تُحفظ كما هي)</sys:String>
+    <sys:String x:Key="StrPreviewLabel">معاينة ملف ARGUMENTS.TXT</sys:String>
+
+    <!-- Live Activity & Connection Log Drawer -->
+    <sys:String x:Key="StrLogDrawerTitle">سجل النشاط والاتصال المباشر</sys:String>
+    <sys:String x:Key="StrCopyLog">نسخ</sys:String>
+    <sys:String x:Key="StrSaveLog">حفظ...</sys:String>
+    <sys:String x:Key="StrClearLog">مسح</sys:String>
+
+    <!-- Footer -->
+    <sys:String x:Key="StrLocate">تحديد...</sys:String>
+    <sys:String x:Key="StrSave">حفظ</sys:String>
+    <sys:String x:Key="StrSaveRestart">حفظ وإعادة تشغيل</sys:String>
+
+</ResourceDictionary>

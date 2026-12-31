@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text;
+using UxPlayControl.Core.Abstractions;
 using UxPlayControl.Core.Models;
 using UxPlayControl.Core.Services;
 
@@ -8,19 +9,15 @@ namespace UxPlayControl.Services;
 /// <summary>
 /// Reads and writes UxPlay's <c>arguments.txt</c> file safely.
 /// </summary>
-public sealed class ArgumentsStore(ArgumentsPathResolver pathResolver)
+public sealed class ArgumentsStore(ArgumentsPathResolver pathResolver) : IArgumentsStore
 {
     private readonly ArgumentsPathResolver _pathResolver =
         pathResolver ?? throw new ArgumentNullException(nameof(pathResolver));
 
-    /// <summary>
-    /// Gets the active <c>arguments.txt</c> path and whether it is machine-scoped.
-    /// </summary>
+    /// <inheritdoc />
     public (string Path, bool IsMachineScoped) GetActivePath() => _pathResolver.ResolveActivePath();
 
-    /// <summary>
-    /// Loads the current options from <c>arguments.txt</c>, or returns defaults if the file does not exist.
-    /// </summary>
+    /// <inheritdoc />
     public async Task<UxPlayOptions> LoadAsync(CancellationToken cancellationToken = default)
     {
         (string path, _) = _pathResolver.ResolveActivePath();
@@ -34,9 +31,7 @@ public sealed class ArgumentsStore(ArgumentsPathResolver pathResolver)
         return ArgumentsSerializer.Parse(raw);
     }
 
-    /// <summary>
-    /// Persists <paramref name="options"/> to the active <c>arguments.txt</c> file.
-    /// </summary>
+    /// <inheritdoc />
     public async Task<string> SaveAsync(UxPlayOptions options, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(options);

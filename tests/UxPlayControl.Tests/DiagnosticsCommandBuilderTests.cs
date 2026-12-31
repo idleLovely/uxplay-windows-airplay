@@ -1,48 +1,54 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using UxPlayControl.Core.Services;
+using Xunit;
 
 namespace UxPlayControl.Tests;
 
-[TestClass]
 public sealed class DiagnosticsCommandBuilderTests
 {
-    [TestMethod]
+    [Fact]
     public void BuildRepairScript_NoActions_ReturnsEmpty()
     {
-        // Act
         string script = DiagnosticsCommandBuilder.BuildRepairScript(
             startBonjour: false,
             addFirewallRule: false,
             uxPlayExePath: null,
             switchPublicNetworksToPrivate: false);
 
-        // Assert
-        Assert.AreEqual(string.Empty, script);
+        Assert.Equal(string.Empty, script);
     }
 
-    [TestMethod]
+    [Fact]
+    public void BuildRepairScript_FirewallWithoutExePath_ReturnsEmpty()
+    {
+        string script = DiagnosticsCommandBuilder.BuildRepairScript(
+            startBonjour: false,
+            addFirewallRule: true,
+            uxPlayExePath: "   ",
+            switchPublicNetworksToPrivate: false);
+
+        Assert.Equal(string.Empty, script);
+    }
+
+    [Fact]
     public void BuildRepairScript_AllActions_EscapesQuotesAndIncludesCommands()
     {
-        // Arrange
         const string exePath = @"C:\User's Apps\UxPlay\uxplay-windows.exe";
 
-        // Act
         string script = DiagnosticsCommandBuilder.BuildRepairScript(
             startBonjour: true,
             addFirewallRule: true,
             uxPlayExePath: exePath,
             switchPublicNetworksToPrivate: true);
 
-        // Assert
-        StringAssert.Contains(script, "Start-Service -Name 'Bonjour Service'");
-        StringAssert.Contains(script, "'C:\\User''s Apps\\UxPlay\\uxplay-windows.exe'");
-        StringAssert.Contains(script, "New-NetFirewallRule");
-        StringAssert.Contains(script, "Set-NetConnectionProfile -NetworkCategory Private");
+        Assert.Contains("Start-Service -Name 'Bonjour Service'", script, StringComparison.Ordinal);
+        Assert.Contains("'C:\\User''s Apps\\UxPlay\\uxplay-windows.exe'", script, StringComparison.Ordinal);
+        Assert.Contains("New-NetFirewallRule", script, StringComparison.Ordinal);
+        Assert.Contains("Set-NetConnectionProfile -NetworkCategory Private", script, StringComparison.Ordinal);
     }
 
-    [TestMethod]
+    [Fact]
     public void QuotePowerShellLiteral_NullInput_ThrowsArgumentNullException()
     {
-        Assert.ThrowsExactly<ArgumentNullException>(() => DiagnosticsCommandBuilder.QuotePowerShellLiteral(null!));
+        Assert.Throws<ArgumentNullException>(() => DiagnosticsCommandBuilder.QuotePowerShellLiteral(null!));
     }
 }
